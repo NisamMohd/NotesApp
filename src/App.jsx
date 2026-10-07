@@ -14,7 +14,7 @@ function App() {
   useEffect(() =>{
     const timer = setTimeout(() => {
       setShowBody(false);
-    }, 3000);
+    }, 1000);
     return () => clearTimeout(timer)
   }, [])
   return (
