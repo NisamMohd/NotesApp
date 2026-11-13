@@ -27,7 +27,7 @@ function Note() {
     }
   }, [state])
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 grid-bg">
         { state ? (
             <>
             <input 

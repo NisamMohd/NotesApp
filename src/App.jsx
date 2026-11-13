@@ -1,35 +1,19 @@
-import { useEffect, useState } from "react"
-import Navbar from "./components/Navbar"
-import Body from "./components/Body";
-import Create from "./components/Create";
-import Note from "./components/Note";
-import MyNotes from "./components/MyNotes";
+// App.jsx
+import { useState } from "react";
+import Navbar from "./components/Navbar";
+import SidePanel from "./components/SidePanel";
+import Notes from "./components/Notes";
 
+export default function App() {
+  const [panelOpen, setPanelOpen] = useState(false);
 
-
-function App() {
-  const [showBody, setShowBody] = useState(true);
-  const [showNote, setShownote] = useState(false)
-
-  useEffect(() =>{
-    const timer = setTimeout(() => {
-      setShowBody(false);
-    }, 1000);
-    return () => clearTimeout(timer)
-  }, [])
   return (
     <>
-      <Navbar/>
-      <div className="flex justify-center items-center h-screen">
-          <div>
-            {showBody ? (<Body />) : showNote ? ( <Note/>) : (<Create onCreate={() => setShownote(true)}/>) }
-          </div>
-      </div>
-      <div className="flex justify-between">
-        {!showBody && <MyNotes/>}
-      </div>
+      <Navbar setPanelOpen={setPanelOpen} />
+      <SidePanel open={panelOpen} />
+      <main className={`pt-16 transition-all ${panelOpen ? "pl-72" : "pl-20"}`}>
+        <Notes/>
+      </main>
     </>
-  )
+  );
 }
-
-export default App

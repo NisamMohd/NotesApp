@@ -49,7 +49,7 @@ function MyNotes() {
   }
 
   return (
-    <div className="p-4">
+    <div className="p-4 grid-bg">
       <h3 className="text-xl font-bold mb-4">My Notes</h3>
 
       {notes.length === 0 ? (
