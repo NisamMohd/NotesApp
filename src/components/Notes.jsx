@@ -71,7 +71,7 @@ export default function Notes({ onAdd }) {
   return (
     <div
       ref={boxRef}
-      className="mx-auto mt-6 w-full max-w-[600px] rounded-lg border border-gray-300 bg-white shadow-lg"
+      className="mx-auto mt-6 w-full max-w-150 rounded-lg border border-gray-300 bg-white shadow-lg"
     >
       {!expanded ? (
         /* Collapsed bar */
