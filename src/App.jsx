@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Navbar from "./components/Navbar";
 import SidePanel from "./components/SidePanel";
-import Notes from "./components/Notes";
+import Notes from "./pages/Notes";
 
 export default function App() {
   const [panelOpen, setPanelOpen] = useState(false);
