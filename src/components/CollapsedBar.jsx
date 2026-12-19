@@ -1,12 +1,12 @@
-import React from "react";
 import { SquareCheck, Brush, Image as ImageIcon } from "lucide-react";
 
-const BarButton = ({ label, onClick, children }) => (
+const BarButton = ({ label, onClick, disabled, children }) => (
   <button
-    title={label}
+    title={disabled ? `${label} (coming soon)` : label}
     aria-label={label}
     onClick={onClick}
-    className="flex h-10 w-10 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100"
+    disabled={disabled}
+    className="flex h-10 w-10 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 disabled:cursor-default disabled:text-gray-300 disabled:hover:bg-transparent"
   >
     {children}
   </button>
@@ -22,13 +22,13 @@ function CollapsedBar({ setExpanded }) {
         className="h-full flex-1 bg-transparent text-base outline-none placeholder:text-gray-600"
       />
       <div className="flex items-center gap-1">
-        <BarButton label="New list" onClick={() => setExpanded(true)}>
+        <BarButton label="New list" disabled>
           <SquareCheck size={22} />
         </BarButton>
-        <BarButton label="New note with drawing">
+        <BarButton label="New note with drawing" disabled>
           <Brush size={22} />
         </BarButton>
-        <BarButton label="New note with image">
+        <BarButton label="New note with image" disabled>
           <ImageIcon size={22} />
         </BarButton>
       </div>

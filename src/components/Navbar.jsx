@@ -3,6 +3,7 @@ import {
   Search,
   RotateCw,
   LayoutGrid,
+  Rows3,
   Settings,
   Grip,
 } from "lucide-react";
@@ -19,7 +20,7 @@ const IconButton = ({ children, label, onClick }) => (
   </button>
 );
 
-export default function Navbar({ setPanelOpen }) {
+export default function Navbar({ setPanelOpen, query, setQuery, gridView, onToggleView, onRefresh }) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex h-16 items-center border-b border-gray-200 bg-white px-4">
       {/* Left: menu + logo + title */}
@@ -42,6 +43,8 @@ export default function Navbar({ setPanelOpen }) {
         <input
           type="text"
           placeholder="Search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
           className="h-full w-full bg-transparent text-base outline-none placeholder:text-gray-600"
         />
       </div>
@@ -50,15 +53,12 @@ export default function Navbar({ setPanelOpen }) {
       <div className="ml-auto flex items-center gap-1">
         <IconButton
           label="Refresh"
-          onClick={() => {
-            console.log("Refresh clicked");
-            window.location.reload();
-          }}
+          onClick={onRefresh}
         >
           <RotateCw size={22} />
         </IconButton>
-        <IconButton label="List view">
-          <LayoutGrid size={22} />
+        <IconButton label={gridView ? "List view" : "Grid view"} onClick={onToggleView}>
+          {gridView ? <Rows3 size={22} /> : <LayoutGrid size={22} />}
         </IconButton>
         <IconButton label="Settings">
           <Settings size={22} />
